@@ -25,3 +25,4 @@ Les promotions peuvent cibler plusieurs produits. Les commandes vérifient les p
 - `ROVELIA_CONTACT_EMAIL` active l’envoi du formulaire de contact (le serveur PHP doit être configuré pour envoyer des e-mails).
 - Le numéro WhatsApp se configure dans Administration > Paramètres. Le lien WhatsApp utilise ce numéro et se met à jour dès qu’il est modifié; les numéros marocains saisis avec un `0` initial sont convertis au format international `212`.
 # ROVELIA
+# ROVELIA
