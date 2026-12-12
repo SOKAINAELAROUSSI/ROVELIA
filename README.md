@@ -43,9 +43,8 @@ Project Structure
 
 Project Information
 
-Type: E-commerce Web Application
-Developer: Sokaina Elaroussi
-Status: Developed as a portfolio project.
+![Aperçu ROVÉLIA](./Capture%20d'écran%202026-12-11%20174729.png)
+![Aperçu ROVÉLIA](./Capture%20d'écran%202026-12-12%20200135.png)
 
 Live Demo
 
