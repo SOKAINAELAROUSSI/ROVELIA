@@ -1,28 +1,52 @@
-# ROVELIA
+ROVÉLIA – Online Fashion Store
 
-Boutique en ligne PHP/MySQL avec panier invité, paiement à la livraison et espace d’administration.
+ROVÉLIA is a women's fashion e-commerce platform developed with PHP and MySQL, featuring an elegant shopping experience and an administration dashboard.
 
-## Installation locale (XAMPP)
+Features
 
-1. Démarrez Apache et MySQL depuis XAMPP.
-2. Dans phpMyAdmin, importez `database/database.sql`. La base `rovelia_db` et les tables seront créées avec les catégories, tailles, couleurs et villes de départ.
-3. Vérifiez la connexion dans `config/database.php` (XAMPP utilise généralement `root` sans mot de passe en local) ou configurez `ROVELIA_DB_HOST`, `ROVELIA_DB_NAME`, `ROVELIA_DB_USER` et `ROVELIA_DB_PASSWORD` dans l’environnement d’Apache.
-4. Créez un compte administrateur depuis PowerShell, sans placer son mot de passe dans le code :
+- Product catalog and categories
+- Shopping cart for guest users
+- Product sizes and colors
+- Promotions and discounts
+- Cash on Delivery (COD)
+- Order and delivery management
+- Admin dashboard
+- Customer messages and store settings
 
-   ```powershell
-   $env:ROVELIA_ADMIN_NAME = "Votre nom"
-   $env:ROVELIA_ADMIN_EMAIL = "vous@example.com"
-   $env:ROVELIA_ADMIN_PASSWORD = "Choisissez-un-mot-de-passe-long"
-   php database/seed.php
-   ```
+Technologies
 
-5. Ouvrez `http://localhost/ROVELIA/`. L’administration est accessible depuis le pied de page ou `http://localhost/ROVELIA/admin/`.
+- PHP Native
+- MySQL
+- HTML5
+- CSS3
+- JavaScript
+- PDO
 
-Les promotions peuvent cibler plusieurs produits. Les commandes vérifient les prix et les stocks côté serveur et enregistrent les informations de livraison et les lignes de commande comme instantanés.
+Installation
 
-## Configuration facultative
+1. Install XAMPP.
+2. Start Apache and MySQL.
+3. Create the database "rovelia_db".
+4. Import "database/database.sql" using phpMyAdmin.
+5. Configure database environment variables.
+6. Create the administrator account using "database/seed.php".
 
-- `ROVELIA_CONTACT_EMAIL` active l’envoi du formulaire de contact (le serveur PHP doit être configuré pour envoyer des e-mails).
-- Le numéro WhatsApp se configure dans Administration > Paramètres. Le lien WhatsApp utilise ce numéro et se met à jour dès qu’il est modifié; les numéros marocains saisis avec un `0` initial sont convertis au format international `212`.
-# ROVELIA
-# ROVELIA
+Project Structure
+
+- "admin/" – Administration dashboard
+- "actions/" – Application actions
+- "assets/" – Images and stylesheets
+- "config/" – Database configuration
+- "database/" – SQL schema and seed script
+- "includes/" – Shared components
+- "pages/" – Website pages
+
+Project Information
+
+Type: E-commerce Web Application
+Developer: Sokaina Elaroussi
+Status: Developed as a portfolio project.
+
+Live Demo
+
+https://rovelia.wuaze.com
