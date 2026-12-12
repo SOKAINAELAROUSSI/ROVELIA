@@ -2,11 +2,20 @@
 
 declare(strict_types=1);
 
-$databaseHost = getenv('ROVELIA_DB_HOST') ?: '127.0.0.1';
-$databaseName = getenv('ROVELIA_DB_NAME') ?: 'rovelia_db';
-$databaseUser = getenv('ROVELIA_DB_USER') ?: 'root';
-$configuredPassword = getenv('ROVELIA_DB_PASSWORD');
-$databasePassword = $configuredPassword === false ? '0000' : $configuredPassword;
+$databaseHost = getenv('ROVELIA_DB_HOST');
+$databaseName = getenv('ROVELIA_DB_NAME');
+$databaseUser = getenv('ROVELIA_DB_USER');
+$databasePassword = getenv('ROVELIA_DB_PASSWORD');
+
+if (
+    !$databaseHost ||
+    !$databaseName ||
+    !$databaseUser ||
+    $databasePassword === false
+) {
+    http_response_code(500);
+    exit('Database configuration is missing.');
+}
 
 try {
     $pdo = new PDO(
@@ -20,7 +29,7 @@ try {
         ]
     );
 } catch (PDOException $exception) {
-    error_log('ROVELIA database connection failed: ' . $exception->getMessage());
+    error_log('ROVELIA database connection failed.');
     http_response_code(500);
-    exit('Connexion à la base de données impossible. Vérifiez la configuration MySQL.');
+    exit('Connexion à la base de données impossible.');
 }
